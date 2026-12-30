@@ -226,11 +226,11 @@ def delete(request, filename):
     return("200 OK",[('Content-Type', 'text/html')], response)
 
 @web_app.route("/run/<filename>")
-async def run_script(request, filename):
+def run_script(request, filename):
     print("run_script ", filename)
     response = response_html.format("Running script " + filename)
     #print(response)
-    await runScript(filename)
+    asyncio.create_task(runScript(filename))
     return("200 OK",[('Content-Type', 'text/html')], response)
 
 @web_app.route("/")
@@ -239,12 +239,12 @@ def index(request):
     return("200 OK", [('Content-Type', 'text/html')], response)
 
 @web_app.route("/api/run/<filenumber>")
-async def run_script(request, filenumber):
+def run_script(request, filenumber):
     filename = setPayload(int(filenumber))
     print("run_script ", filenumber)
     response = response_html.format("Running script " + filename)
     #print(response)
-    await runScript(filename)
+    asyncio.create_task(runScript(filename))
     return("200 OK",[('Content-Type', 'text/html')], response)
 
 async def startWebService():
